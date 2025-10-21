@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { client } from "../lib/client";
+import { formatPriceJPY } from "../lib/utils";
 import Img from "next/image";
 import { useNextSanityImage } from "next-sanity-image";
 import { ProductsTypes } from "./page";
@@ -52,7 +53,7 @@ const Products = ({ products, gap }: ProductsProps) => {
     >
       <div
         className=" relative cursor-pointer shadow-sm shadow-lightDim overflow-hidden
-            rounded-md h-32 w-32 sm:h-40 sm:w-40 lg:h-56 lg:w-56"
+            rounded-md h-32 w-32 sm:h-40 sm:w-40 lg:h-72 lg:w-72"
       >
         {/* === IMAGE */}
         <Link href={`/product/${products.slug.current}`}>
@@ -68,9 +69,9 @@ const Products = ({ products, gap }: ProductsProps) => {
           <p> {products.name} </p>
           <div className=" flex gap-3">
             <span className=" text-sm text-lightGray line-through ">
-              ${products.oldPrice}
+              {formatPriceJPY(products.oldPrice)}
             </span>
-            <b className=" text-zinc-900 "> ${products.price} </b>
+            <b className=" text-zinc-900 "> {formatPriceJPY(products.price)} </b>
           </div>
         </nav>
 

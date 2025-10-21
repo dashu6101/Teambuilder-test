@@ -4,6 +4,8 @@ import { memo } from "react";
 
 const Marquee = ({ products }) => {
   console.log("marquee");
+  const duplicatedProducts = [...products, ...products]; // Duplicate for seamless loop
+
   return (
     <div className=" mt-20">
       <h1 className=" text-center text-secondary text-xl font-extrabold">
@@ -11,8 +13,8 @@ const Marquee = ({ products }) => {
       </h1>
 
       <section className=" mt-10 relative h-52 sm:h-96  w-full  overflow-hidden">
-        <div className={`flex  justify-center`}>
-          {products.map((product) => (
+        <div className={`${styles.anim} flex  justify-center w-max`}>
+          {duplicatedProducts.map((product) => (
             <Products gap={"mr-5"} key={product._id} products={product} />
           ))}
         </div>
